@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
@@ -33,10 +33,10 @@
     <properties>
         <revision>0.1.0-SNAPSHOT</revision>
         <java.version>25</java.version>
-        <springdoc.version>3.2.0</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
         <commons-csv.version>1.14.1</commons-csv.version>
-        <fastexcel.version>0.20.2</fastexcel.version>
-        <spring-ai.version>2.0.2</spring-ai.version>
+        <fastexcel.version>0.20.3</fastexcel.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
         <mcp.version>2.2.0</mcp.version>
         <!-- Extended by plugins such as JaCoCo; referenced by surefire as @{argLine}. -->
         <argLine/>
