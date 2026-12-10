@@ -10,7 +10,7 @@ name: poker-bankroll
 
 services:
   db:
-    image: postgres:18-alpine # keep in sync with backend TestcontainersConfiguration
+    image: postgres:19-alpine # keep in sync with backend TestcontainersConfiguration
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-pokerbankroll}
