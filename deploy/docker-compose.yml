@@ -56,7 +56,7 @@ services:
   # rotation. See docs/backups.md (restore procedure included).
   backup:
     # Keep the PostgreSQL major in sync with the db image (pg_dump cannot dump a newer server).
-    image: prodrigestivill/postgres-backup-local:18-alpine-d257e5d
+    image: prodrigestivill/postgres-backup-local:19-alpine-8cdc61e
     restart: unless-stopped
     # root by default so it can write to a folder created by Docker (see BACKUP_USER).
     user: '${BACKUP_USER:-0:0}'

@@ -53,7 +53,7 @@ RUN jlink \
         --output /jre
 
 # ---- Runtime: Alpine + the linked runtime, non-root ----
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.source="https://github.com/kete1987/poker-bankroll"
 # LANG as in the Temurin images: UTF-8 file names and console, default locale en_US. No tzdata or
 # CA certificates needed: the JDK has its own time zone database (TZ=Europe/Madrid works) and its
