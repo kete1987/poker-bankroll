@@ -122,7 +122,7 @@ describe('Tags of the games', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Edit Kill The Fish' }));
     const form = within(await screen.findByRole('dialog', { name: 'Edit game' }));
     await form.findByRole('textbox', { name: 'Buy-in' });
-    await userEvent.type(form.getByLabelText('Tags'), 'Series{Enter}');
+    await userEvent.type(form.getByRole('combobox', { name: 'Tags' }), 'Series{Enter}');
     await userEvent.click(form.getByRole('button', { name: 'Save' }));
 
     await waitFor(() =>

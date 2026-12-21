@@ -18,7 +18,7 @@ export function renderApp(url = '/') {
   });
   const router = createMemoryRouter(routes, { initialEntries: [url] });
   const result = render(
-    <AppProviders queryClient={queryClient}>
+    <AppProviders queryClient={queryClient} env="test">
       <RouterProvider router={router} />
     </AppProviders>,
   );

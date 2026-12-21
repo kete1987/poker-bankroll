@@ -142,13 +142,16 @@ describe('Add game form', () => {
     await userEvent.type(form.getByRole('textbox', { name: 'Ticket description' }), 'Main Event');
     await userEvent.type(form.getByRole('textbox', { name: 'Notes' }), 'final table');
     // The existing tags are suggested; a new one is just typed.
-    await userEvent.click(form.getByLabelText('Tags'));
+    await userEvent.click(form.getByRole('combobox', { name: 'Tags' }));
     expect(
       (await screen.findAllByRole('option', { hidden: true }))
         .map((option) => option.textContent)
         .filter((text) => text === 'Challenge' || text === 'Friends'),
     ).toEqual(expect.arrayContaining(['Challenge', 'Friends']));
-    await userEvent.type(form.getByLabelText('Tags'), 'Series{Enter}Challenge{Enter}');
+    await userEvent.type(
+      form.getByRole('combobox', { name: 'Tags' }),
+      'Series{Enter}Challenge{Enter}',
+    );
     await userEvent.click(form.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => expect(created(calls)).toHaveLength(1));
