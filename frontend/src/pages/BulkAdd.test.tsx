@@ -220,7 +220,7 @@ describe('Add several games', () => {
     await userEvent.type(form.getByRole('textbox', { name: 'Prize of game 3' }), '4.5');
     await userEvent.type(form.getByRole('textbox', { name: 'Notes of game 3' }), 'x3');
     // Tags are common to every game.
-    await userEvent.type(form.getByLabelText('Tags'), 'Expresso session{Enter}');
+    await userEvent.type(form.getByRole('combobox', { name: 'Tags' }), 'Expresso session{Enter}');
 
     const totals = within(form.getByRole('group', { name: 'Totals' }));
     expect(totals.getByText('€6.00')).toBeInTheDocument();
