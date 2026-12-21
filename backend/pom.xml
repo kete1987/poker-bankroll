@@ -33,11 +33,11 @@
     <properties>
         <revision>0.1.0-SNAPSHOT</revision>
         <java.version>25</java.version>
-        <springdoc.version>3.2.1</springdoc.version>
+        <springdoc.version>3.3.0</springdoc.version>
         <commons-csv.version>1.14.1</commons-csv.version>
-        <fastexcel.version>0.20.3</fastexcel.version>
+        <fastexcel.version>0.20.4</fastexcel.version>
         <spring-ai.version>2.1.0</spring-ai.version>
-        <mcp.version>2.2.0</mcp.version>
+        <mcp.version>2.2.1</mcp.version>
         <!-- Extended by plugins such as JaCoCo; referenced by surefire as @{argLine}. -->
         <argLine/>
     </properties>
