@@ -66,7 +66,7 @@ Lo que está previsto está en las [issues](https://github.com/kete1987/poker-ba
 | Parte | Tecnología |
 |---|---|
 | Base de datos | PostgreSQL 18 |
-| Backend | Java 25, Spring Boot 4.1, Flyway, OpenAPI |
+| Backend | Java 25, Spring Boot 4, Flyway, OpenAPI |
 | Frontend | React 19, TypeScript 7, Vite 8, Mantine 9, TanStack Query, react-i18next, ECharts |
 | Despliegue | Docker Compose (imágenes en GHCR, `amd64` y `arm64`) |
 

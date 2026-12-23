@@ -304,7 +304,7 @@ no prueba las herramientas: un GET autenticado puede devolver 405 en un servidor
 
 ## Implementación
 
-MCP Java SDK 2.1.0 y transporte MVC de Spring AI 2.0.2, compatibles con Spring Boot 4.1/Java 25.
+MCP Java SDK y transporte MVC de Spring AI (versiones en `backend/pom.xml`).
 Se valoró el starter; el registro explícito permite una única opción de activación y solo las
 herramientas registradas, sin dependencias de modelos ni escaneo automático.
 Streamable HTTP funciona sin sesiones persistentes, suscripciones ni peticiones del servidor

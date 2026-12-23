@@ -62,7 +62,7 @@ See the [issues](https://github.com/kete1987/poker-bankroll/issues) for what is 
 | Part | Technology |
 |---|---|
 | Database | PostgreSQL 18 |
-| Backend | Java 25, Spring Boot 4.1, Flyway, OpenAPI |
+| Backend | Java 25, Spring Boot 4, Flyway, OpenAPI |
 | Frontend | React 19, TypeScript 7, Vite 8, Mantine 9, TanStack Query, react-i18next, ECharts |
 | Deployment | Docker Compose (images published to GHCR, `amd64` and `arm64`) |
 
