@@ -712,8 +712,8 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
 
 ### CI
 - `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`.
-- On pull requests only the touched parts run: `backend/` (or `frontend/openapi.json`) →
-  `./mvnw verify`; `frontend/` → `npm ci`, generated API types check, typecheck, lint, format
+- On pull requests only the touched parts run: `backend/` (or `frontend/openapi.json`, or the
+  Compose files that name the PostgreSQL version) → `./mvnw verify`; `frontend/` → `npm ci`, generated API types check, typecheck, lint, format
   check, tests, build. Changing the workflow runs both.
 - The **`CI result`** job is the one to require in the branch ruleset: it passes when every job
   succeeded or was skipped because its part did not change.
@@ -744,9 +744,12 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
   (see Commands).
 - For a major update, read the release notes / migration guide and fix the code in the same PR.
 - Kept in sync by hand (Dependabot does not update all the places):
-  - PostgreSQL image: Dependabot updates `deploy/docker-compose.yml` and
-    `deploy/docker-compose.dev.yml`; push the same change to `TestcontainersConfiguration.POSTGRES_IMAGE`
-    on the PR branch. A PostgreSQL major also needs an upgrade path for existing data volumes.
+  - PostgreSQL: its majors are ignored in `dependabot.yml` (images `postgres` and
+    `prodrigestivill/postgres-backup-local`), because a new major refuses to start on the data
+    volume of the previous one. Moving to one is a manual PR with a tested upgrade path for
+    existing volumes that updates `db` and `backup` in `deploy/docker-compose.yml`,
+    `deploy/docker-compose.dev.yml`, `TestcontainersConfiguration.POSTGRES_IMAGE`, the READMEs and
+    `docs/backups.md` together. `PostgresVersionTests` fails when the majors of the images differ.
   - Runtimes stay on LTS (Java 25, Node 24), so their majors are ignored in `dependabot.yml`:
     `eclipse-temurin` and `node` images, `@types/node`. Moving to the next LTS is a manual PR that
     updates the Dockerfiles, CI (`java-version`, `node-version`), `pom.xml` `java.version`,
