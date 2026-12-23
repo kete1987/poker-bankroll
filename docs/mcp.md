@@ -302,8 +302,8 @@ test tool calls; a stateless endpoint can return 405 to an authenticated GET.
 
 ## Implementation
 
-The server uses the MCP Java SDK 2.1.0 with Spring AI's MVC transport 2.0.2, compatible
-with Spring Boot 4.1/Java 25. The starter was considered; explicit registration keeps the
+The server uses the MCP Java SDK with Spring AI's MVC transport (versions in
+`backend/pom.xml`). The starter was considered; explicit registration keeps the
 endpoint behind explicit enable flags and exposes only the registered tools, without model
 dependencies or automatic tool scanning. Streamable HTTP is stateless: no persistent sessions,
 subscriptions or server-initiated client requests are needed. Legacy protocol negotiation is
