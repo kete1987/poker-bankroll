@@ -15,15 +15,15 @@ each poker room, and see statistics over time.
 - Open source (MIT). Code, commits, issues and docs are in **English**; the UI ships in
   English and Spanish.
 
-Roadmap and tasks: GitHub issues, milestones (one per minor version: `v0.1 MVP` and `v0.2`, both
-released; `Backlog` for what has no version yet) and the project board.
+Roadmap and tasks: GitHub issues, milestones (one per minor version; `Backlog` for what has no
+version yet) and the project board.
 Issue titles carry an ID (`[INF-1]`, `[API-3]`, `[UI-2]`...) used across discussions.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `backend/` | REST API — Java 25, Spring Boot 4.1, Flyway, springdoc-openapi |
+| `backend/` | REST API — Java 25, Spring Boot 4, Flyway, springdoc-openapi |
 | `frontend/` | Web app — React 19, TypeScript 7, Vite 8, React Router 8, TanStack Query 5, Mantine 9, react-i18next, ECharts 6 |
 | `deploy/` | `docker-compose.yml` (db + api + web + backup, released images), `docker-compose.build.yml` (builds them from the checkout), `docker-compose.demo.yml` + `demo.env` (the demo with sample data), `.env.example` |
 | `docs/images/` | Screenshots of the READMEs (demo data only) |
@@ -31,7 +31,7 @@ Issue titles carry an ID (`[INF-1]`, `[API-3]`, `[UI-2]`...) used across discuss
 | `.github/workflows/` | CI (tests per PR) and release (multi-arch images to GHCR on tag) |
 
 Runtime architecture: `web` (nginx serving the SPA and proxying `/api`) → `api` (Spring Boot)
-→ `db` (PostgreSQL 18). Only `web` exposes a port. Both images share the same version tag.
+→ `db` (PostgreSQL). Only `web` exposes a port. Both images share the same version tag.
 
 ## Commands
 
@@ -363,9 +363,9 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
   the user created into one JSON file and restore it, replacing **everything** (described for
   users in `docs/backups.md`: keep it in step). Rules:
   - The file says the version of its format (`formatVersion`). Each version has its own records
-    (`BackupV1`), which are the format and **never change once released**; they are mapped to and
-    from `BackupData`, the model the restore works on. A change of the format is a new
-    `BackupV2` next to it, `BackupFormat.CURRENT_VERSION` and `write` moved to it and a case in
+    (`BackupV1`, `BackupV2`), which are the format and **never change once released**; they are
+    mapped to and from `BackupData`, the model the restore works on. A change of the format is a new
+    `BackupV<n>` next to them, `BackupFormat.CURRENT_VERSION` and `write` moved to it and a case in
     `BackupFormat.read`: every older version stays readable, a newer one is refused
     (`BACKUP_FORMAT_TOO_NEW`). A new column of a game, a room... that must survive a backup goes
     in `BackupData` and in the records of the current version (optional there, so files made
@@ -373,7 +373,7 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
     game names its own (`tags`). Format 2 also stores a tag catalog (name and optional palette color),
     including unused tags; format 1 remains readable and restores neutral colors.
   - Besides the data, the base currency chosen (`baseCurrencyCode`, left out when automatic) and
-    the rates typed by hand (`exchangeRates`), both optional in format 1; the downloaded rates are
+    the rates typed by hand (`exchangeRates`), both optional; the downloaded rates are
     not backed up (they are downloaded again) and a restore leaves them.
   - Rooms and variants have ids that only mean something inside the file; built-in variants are
     named by game type and code and only their `active` is restored (the ones the file does not
@@ -408,8 +408,8 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
 
 ### Backend code
 - Optional MCP lives in `mcp/`, at `/api/mcp` in the existing API process. It uses
-  MCP Java SDK 2.1.0 and Spring AI MVC transport 2.0.2, registered explicitly (no starter or
-  automatic tool scanning). Streamable HTTP is stateless; no stdio or model provider. Tool
+  the MCP Java SDK and the Spring AI MVC transport (versions in `pom.xml`), registered explicitly
+  (no starter or automatic tool scanning). Streamable HTTP is stateless; no stdio or model provider. Tool
   handlers delegate to application services, including `CatalogService` and `GameSort` shared
   with REST. `McpTools` registers reads (including a complete game by ID, templates and operation traces);
   `McpWriteTools` and the metadata/tag tools register writes only with `poker-bankroll.mcp.write-enabled=true`.
@@ -490,7 +490,7 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
   reports each offending field (see `game/CashGameFields`): the annotation name is the `code`
   clients receive, and its message goes in both `messages*.properties` under that same name.
   Rules that need the database (does the room exist?) are checked in the service.
-  Do not use cross-parameter constraints on controller methods: Spring MVC 7.0 does not enforce
+  Do not use cross-parameter constraints on controller methods: Spring MVC does not enforce
   them on their own (pinned by `GlobalExceptionHandlerTests#crossParameterOnlyViolationIsNotEnforcedBySpring`).
 - API tests extend `ApiIntegrationTest` (whole application on PostgreSQL through `MockMvcTester`,
   paths relative to `/api`, test rows deleted after each test): one `XxxApiTests` per feature.
@@ -523,10 +523,8 @@ Before pushing frontend changes: `npm run typecheck && npm run lint && npm run f
 
 ### Database
 - Schema changes only through Flyway migrations in `backend/src/main/resources/db/migration/`.
-- Migrations are **immutable from the first release (0.1.0)**: after it, fix or change things with a
-  new migration. Until then the schema is still being shaped and is consolidated in place
-  (`V2__initial_schema.sql`); a database created by an earlier build (development, `edge`) fails
-  Flyway's checksum validation and must be recreated (`docker compose down -v`).
+- Migrations are **immutable**: fix or change things with a new migration (Flyway validates their
+  checksums).
 - Lookup tables (`currency`, `game_type`, `modality`) use a stable upper-case code as primary key.
   Integrity rules live in the database too (CHECK constraints, foreign keys), not only in the API;
   schema tests are in `backend/src/test/java/.../schema/`.
