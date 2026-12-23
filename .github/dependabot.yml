@@ -130,10 +130,7 @@ updates:
       include: scope
     labels: [dependencies, 'area:infra']
 
-  # PostgreSQL image in deploy/docker-compose.yml and deploy/docker-compose.dev.yml (both files
-  # are updated in the same PR). With the `18-alpine` tag only a new PostgreSQL major is ever
-  # proposed: it needs a data upgrade for existing volumes and the same change in
-  # backend/src/test/java/.../TestcontainersConfiguration.java, which Dependabot does not update.
+  # PostgreSQL and backup images of deploy/docker-compose.yml and deploy/docker-compose.dev.yml.
   - package-ecosystem: docker-compose
     directory: /deploy
     schedule:
@@ -147,6 +144,14 @@ updates:
     groups:
       compose-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # A new PostgreSQL major does not start on the data volume of the previous one, so it would
+      # break every existing installation. Move to it by hand, in one PR with a tested upgrade
+      # for existing volumes and every place that names the major (see "Dependabot" in AGENTS.md).
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
+      - dependency-name: prodrigestivill/postgres-backup-local
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore
       include: scope
